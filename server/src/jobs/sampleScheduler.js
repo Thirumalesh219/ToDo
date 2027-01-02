@@ -3,7 +3,7 @@ const cron = require('node-cron');
 const initializeCronJobs = () => {
     console.log("Cron job is initialized")
 
-    cron.schedule('*/10 * * * *', async () => {
+    cron.schedule('0 8,20 * * *', async () => {
         try {
             console.log('Cron job started');
 

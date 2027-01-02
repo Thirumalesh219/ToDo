@@ -3,11 +3,12 @@ const User=require("../models/user");
 const Tasks=require('../models/tasks');
 const authMiddleware=require("../middleware/authMiddleware");
 const { updateTodoValidation } = require('../middleware/validateBody');
+const { writeLimiter, readLimiter } = require('../middleware/rateLimiter');
 
 const router=Router();
 
 
-router.post('/addtodo',authMiddleware,async(req,res)=>{
+router.post('/addtodo', authMiddleware, writeLimiter, async(req,res)=>{
     try{
         const {task}=req.body;
         if(!task)
@@ -21,7 +22,7 @@ router.post('/addtodo',authMiddleware,async(req,res)=>{
     }
 });
 
-router.get("/todo", authMiddleware, async (req, res) => {
+router.get("/todo", authMiddleware, readLimiter, async (req, res) => {
   try {
     const page = Number(req.query.page) || 1;
     const limit = Number(req.query.limit) || 5;
@@ -79,7 +80,7 @@ router.get("/todo", authMiddleware, async (req, res) => {
   }
 });
 
-router.put('/updatetodo/:id',authMiddleware,updateTodoValidation,async(req,res)=>{
+router.put('/updatetodo/:id', authMiddleware, writeLimiter, updateTodoValidation,async(req,res)=>{
     try{
         const task=await Tasks.findOneAndUpdate(
           {
@@ -103,7 +104,7 @@ router.put('/updatetodo/:id',authMiddleware,updateTodoValidation,async(req,res)=
     }
 });
 
-router.delete("/deletetodo/:id",authMiddleware,async(req,res)=>{
+router.delete("/deletetodo/:id", authMiddleware, writeLimiter, async(req,res)=>{
     try{
         const task=await Tasks.deleteOne(
           {

@@ -1,36 +1,42 @@
-.signup-container {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  padding: 1rem;
-  height: 100vh;
+.signup-container,
+.signup-container * {
   box-sizing: border-box;
 }
 
-.signup-form {
-  background-color: white;
-  padding: 2rem;
-  border-radius: 8px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+.signup-container {
+  display: flex;
   width: 100%;
-  max-width: 400px;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: 1rem;
+}
+
+.signup-form {
   display: flex;
   flex-direction: column;
   gap: 1rem;
+  width: 100%;
+  max-width: 400px;
+  margin: auto; /* centers, and still scrolls if the screen is short */
+  padding: 2rem;
+  background-color: white;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
 }
 
 .signup-heading {
+  margin: 0;
   font-size: 1.75rem;
   text-align: center;
   color: #333;
 }
 
 .signup-input {
+  width: 100%;
   padding: 0.75rem;
-  font-size: 1rem;
+  font-size: 1rem; /* below 16px, iPhones zoom in on focus */
   border: 1px solid #ccc;
   border-radius: 4px;
-  width: 100%;
 }
 
 .signup-input:focus {
@@ -40,16 +46,16 @@
 }
 
 .signup-button {
-  background-color: #8400ffe0;
-  color: white;
+  width: 100%;
   padding: 0.75rem;
   font-size: 1rem;
   font-weight: bold;
+  color: white;
+  background-color: #8400ffe0;
   border: none;
   border-radius: 4px;
   cursor: pointer;
   transition: background-color 0.2s ease;
-  width: 100%;
 }
 
 .signup-button:hover {
@@ -57,6 +63,7 @@
 }
 
 .signup-link-text {
+  margin: 0;
   text-align: center;
   font-size: 0.9rem;
   color: #555;
@@ -72,26 +79,30 @@
   text-decoration: underline;
 }
 
-.error-message {
+.signup-container .error-message {
+  display: flex;
+  justify-content: center;
+  align-items: center;
   font-size: 0.9rem;
   text-align: center;
   color: red;
+  overflow-wrap: anywhere;
 }
 
-.close-button {
-    background: none;
-    border: none;
-    color: #d8000c;
-    font-size: 20px;
-    cursor: pointer;
-    margin-left: 10px;
+.signup-container .close-button {
+  flex-shrink: 0;
+  margin-left: 10px;
+  font-size: 20px;
+  color: #d8000c;
+  background: none;
+  border: none;
+  cursor: pointer;
 }
 
-.close-button:hover {
-    color: #900;
+.signup-container .close-button:hover {
+  color: #900;
 }
 
-/* ✅ Mobile responsiveness */
 @media (max-width: 480px) {
   .signup-form {
     padding: 1.5rem 1rem;
@@ -101,11 +112,4 @@
   .signup-heading {
     font-size: 1.5rem;
   }
-
-  .signup-input,
-  .signup-button {
-    font-size: 0.95rem;
-    padding: 0.65rem;
-  }
-
 }

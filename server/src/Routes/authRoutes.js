@@ -3,10 +3,11 @@ const bcrypt=require("bcrypt");
 const jwt=require("jsonwebtoken");
 const User=require("../models/user");
 const { signupValidation, loginValidation } = require('../middleware/validateBody');
+const { signupLimiter, loginLimiter } = require('../middleware/rateLimiter');
 
 const router=Router();
 
-router.post('/signup',signupValidation ,async(req,res)=>{
+router.post('/signup', signupLimiter, signupValidation, async(req,res)=>{
     const {username,email,password1,password2}=req.body;
     if(password1!==password2){
         return res.status(200).json({message:"Password Does Not Match"});
@@ -21,7 +22,7 @@ router.post('/signup',signupValidation ,async(req,res)=>{
     return res.status(200).json({message:`Success`});
 })
 
-router.post("/login", loginValidation ,async(req,res)=>{
+router.post("/login", loginLimiter, loginValidation, async(req,res)=>{
     const {email,password}=req.body;
     const user=await User.findOne({email:email});
     if(user)
@@ -32,7 +33,7 @@ router.post("/login", loginValidation ,async(req,res)=>{
     }
     else
         return res.status(400).json({message:"Invalid Crendentials"});
-    const token=jwt.sign({id:user._id},process.env.JWT_SECRET);
+    const token=jwt.sign({id:user._id},process.env.JWT_SECRET,{expiresIn:'1d'});
     return res.json({"user":user.username, token:token, message:"Success"});
 })
 

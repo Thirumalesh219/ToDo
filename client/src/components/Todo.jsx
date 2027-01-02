@@ -54,9 +54,16 @@ const fetchTasks = async (currentPage = page, currentStatus = status) => {
     });
   } catch (err) {
     console.error(err);
-    localStorage.removeItem("token");
-    localStorage.removeItem("user");
-    navigate("/login");
+    if(![403,401].includes(err.response?.data?.message))
+    {      
+      localStorage.removeItem("token");
+      localStorage.removeItem("user");
+      navigate("/login");
+    }
+    else
+    {
+      toast.error(err.response?.data?.message || "Could not load tasks");
+    }
   } finally {
     setFetching(false);
   }
@@ -170,6 +177,7 @@ const fetchTasks = async (currentPage = page, currentStatus = status) => {
             type="text"
             placeholder="Enter a new task"
             ref={task}
+            required
           />
           <button className="todo-add-button" type="submit" disabled={fetching}>
             <RiAddLargeFill />
